@@ -58,7 +58,8 @@ result needs them installed to run. macOS builds on a Mac only.
 ## Server
 
 The launcher talks to the RinkSide server set in `crates/core/src/config.rs`
-(`DEFAULT_SERVER`); players can change it in Settings. Windows launchers update
+(`DEFAULT_SERVER`). On first run, a `server.txt` next to the launcher names a
+different server, and the `server` entry in `launcher.json` keeps it. Windows launchers update
 from `/updates/manifest.json`, Linux ones from `/updates/linux/manifest.json`.
 The setup downloads `/updates/download/RinkSide.zip` or
 `/updates/download/RinkSide-linux.tar.gz`.
