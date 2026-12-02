@@ -8,7 +8,7 @@
 #
 # -Linux also builds the Linux programs (build-linux.sh: the launcher and setup
 # as AppImages, and the installer) in the Ubuntu 22.04 WSL distro $Distro, set
-# up once with wsl-setup.sh, and copies them to target\linux.
+# up once with setup-linux.sh, and copies them to target\linux.
 # They run on glibc 2.35 and newer (Ubuntu 22.04, current SteamOS and Bazzite).
 param(
     [switch]$Linux,
@@ -46,6 +46,6 @@ if ($Linux) {
               "cp `$HOME/rinkside-linux/rinkside-launcher/target/linux/* '$wslPath/target/linux/'"
     # --exec: no outer shell, which would expand $HOME before bash does.
     wsl -d $Distro --exec bash -c $script
-    if ($LASTEXITCODE -ne 0) { throw "the Linux build in WSL ($Distro) failed (above; a new distro is set up with wsl-setup.sh)" }
+    if ($LASTEXITCODE -ne 0) { throw "the Linux build in WSL ($Distro) failed (above; a new distro is set up with setup-linux.sh)" }
     Write-Host "Linux: $out" -ForegroundColor Green
 }

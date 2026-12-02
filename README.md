@@ -25,7 +25,7 @@ crates/setup     the setup; ui/ is its window (the launcher's look), src/install
                  the download and shortcuts
 build.ps1        Windows build (and, with -Linux, the Linux build in WSL)
 build-linux.sh   the Linux programs (run on Ubuntu 22.04)
-wsl-setup.sh     one time: makes an Ubuntu 22.04 WSL distro ready for build-linux.sh
+setup-linux.sh   one time: makes Ubuntu 22.04+ (native or WSL) ready for build-linux.sh
 ```
 
 ## Building
@@ -41,7 +41,7 @@ Windows programs land in `target\release`; the launcher and setup draw with the
 system's WebView2 (part of Windows 10 and 11).
 
 `-Linux` runs `build-linux.sh` in the Ubuntu 22.04 WSL distro `rinkside-jammy`
-(`-Distro` picks another; set it up once with `wsl-setup.sh`) and copies the
+(`-Distro` picks another; set it up once with `setup-linux.sh`) and copies the
 programs to `target\linux`:
 
 - `rinkside` and `rinkside-setup` are AppImages. WebKitGTK, GTK and libsoup are
@@ -51,7 +51,8 @@ programs to `target\linux`:
   name setup, shortcuts and self-update use.
 - `nhl-legacy-builder` is a plain program (glibc 2.35+).
 
-On a Linux machine, run `build-linux.sh` directly. A plain `cargo build` on
+On a Linux machine (Ubuntu 22.04 or newer), run `bash setup-linux.sh` once as
+your own user (it asks for sudo for the packages), then `./build-linux.sh`. A plain `cargo build` on
 Linux needs the `-dev` packages of `webkit2gtk-4.1` and `libsoup-3.0`, and the
 result needs them installed to run. macOS builds on a Mac only.
 

@@ -8,7 +8,7 @@
 # what every desktop has: glibc 2.35+, the graphics drivers (EGL/GLES),
 # fontconfig, freetype and harfbuzz.
 #
-# Build on Ubuntu 22.04 (the oldest glibc they should run on); wsl-setup.sh
+# Build on Ubuntu 22.04 (the oldest glibc they should run on); setup-linux.sh
 # installs what it needs.
 set -euo pipefail
 cd "$(dirname "$0")"
