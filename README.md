@@ -26,6 +26,7 @@ crates/setup     the setup; ui/ is its window (the launcher's look), src/install
 build.ps1        Windows build (and, with -Linux, the Linux build in WSL)
 build-linux.sh   the Linux programs (run on Ubuntu 22.04)
 setup-linux.sh   one time: makes Ubuntu 22.04+ (native or WSL) ready for build-linux.sh
+docs/launcher.md how the code works, crate by crate and file by file
 ```
 
 ## Building
